@@ -28,9 +28,9 @@
 ## 3. Bằng chứng
 
 - [TEAM.md](../../TEAM.md): thông tin nhóm BFTS, phân công 5 vai trò & 5 sequence (`commit 8f15312`).
-- [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): `3` dòng xác nhận mắt của `P5` cho `sequence_05` trên CVAT `v2.85.0` Task 42 (tổng quỹ `15/30` lượt).
+- [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): `3` dòng xác nhận mắt của `P5` cho `sequence_05` trên CVAT `v2.85.0` Task 42 (tổng quỹ toàn nhóm `21/30` lượt, `5/5` sequence).
 - [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) & [ket-qua/qc6.csv](../../ket-qua/qc6.csv): `6/6` cờ `sequence_05` sau tag `lock-d27` đã xác nhận `checked=yes, correct=yes` (`0` cờ sai).
-- [report/team/group_report.md](group_report.md): báo cáo tổng hợp nhóm đã rà soát đồng bộ số liệu `15/30` lượt `audit_log.csv` và `5/5` báo cáo cá nhân.
+- [report/team/group_report.md](group_report.md) & [ket-qua/present.pdf](../../ket-qua/present.pdf): báo cáo tổng hợp và slide cuối đã đồng bộ `21/30` lượt `audit_log.csv`, `19/19` cờ đúng (`100%`) và đủ `5/5` báo cáo cá nhân.
 - Xác nhận toàn bộ hồ sơ qua `python -m labkit --checkpoint submit` (exit code `0`, không rò dữ liệu `data/` hay `.zip` vào Git).
 
 ## 4. Exit ticket (3 câu)

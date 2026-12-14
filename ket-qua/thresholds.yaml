@@ -1,0 +1,24 @@
+# Day 27 · ngưỡng của nhóm BFTS (mở rộng mức B/C). Mỗi dòng một lý do lấy từ track_health_01..04.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: seq02 sạch nhiễu đơn frame max 5.7 px không kéo dài, còn calib_step seq01 cam03 kéo dài 12 frame (f8..19) và moving_only seq03 cam05 kéo dài 10 frame (f0..9)
+moving_px: 6.0          # lý do: trên seq02 sạch chênh lệch moving-static từng frame max 4.5 px (trung vị cam01/03/05 lần lượt 0.6/1.5/0.4 px), còn seq03 cam05 lệch 6.6..13.8 px ở f0..9
+moving_speed_ms: 1.0    # lý do: trong 41 track của track_health_01..04.csv có 25 track đỗ <= 0.75 m/s và 16 track chạy trong [6.77, 13.36] m/s, tách sạch khoảng trống [0.75, 6.77]
+size_cv: 0.05           # lý do: 38/41 track có size_cv=0.0000, 2 track đổi ID seq03 T4/T6 có size_cv=0.0208..0.0210, chỉ seq01 T3 trôi kích thước đạt 0.1111 (ngưỡng 2*0.05=10% tách sạch)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg=0.0°, chỉ seq03 T2 lật đúng 180.0° tại f6..9
+v_max_car_ms: 50        # lý do: 39/41 track bình thường có tốc độ tối đa giữa các frame <= 14.1 m/s, chỉ cặp đổi ID seq03 T4/T6 nhảy 84.4..84.5 m/s
+no_support_frames: 3    # lý do: 40/41 track thật có 336..735 điểm LiDAR/frame, chỉ box ma seq04 T90 có 0 điểm liên tiếp 8 frame (f4..11)
+min_points: 10          # lý do: biên an toàn tách 0 điểm (ghost T90) khỏi min 336 điểm trên 40 track thật
+match_gate_px: 120      # lý do: giữ cổng ghép 2D chuẩn để bắt độ lệch calib/sync tới ~92 px (seq03 cam05 T10) và tách T90 không có 2D box
+unmatched_2d_frames: 3  # lý do: 40/41 track thật luôn có detection 2D khớp; chỉ seq04 T90 mất khớp 2D trên toàn bộ 8 frame (f4..11)
+max_accel_ms2: 60.0     # lý do: nhiễu tọa độ trên seq02 sạch cho gia tốc max 25.8 m/s², còn cặp đổi ID seq03 T4/T6 đạt 844..850 m/s²
+ground_z: -1.8          # lý do: 41/41 track có z_bot = z - h/2 trong [-1.90, -1.71] m quanh mặt đường -1.80 m
+ground_tol_m: 0.3       # lý do: độ dao động tự nhiên quanh mặt đường là ±0.10 m, giữ dung sai 0.30 m đạt 0 cờ sai trên seq02 sạch
+floating_min_frames: 2  # lý do: yêu cầu tối thiểu 2 frame liên tiếp để tránh nhiễu đơn frame
+cusum_mu0: 2.5          # lý do: hiệu chỉnh từ 3 camera seq02 sạch (trung vị nền 1.6..3.1 px)
+cusum_k: 1.5            # lý do: độ trôi cho phép mu0+k = 4.0 px trước khi tích lũy CUSUM
+cusum_h: 8.0            # lý do: seq02 sạch có CUSUM max < 2.0 px, ngưỡng 8.0 px bắt chính xác f8 của seq01 cam03
+sync_slope_min: 0.8     # lý do: 11/12 cặp (seq,cam) không lỗi đồng bộ có hệ số dốc OLS <= 0.111 px/(m/s), chỉ seq03 cam05 đạt 1.981
+sync_corr_min: 0.35     # lý do: 11/12 cặp bình thường có |r| <= 0.267, chỉ seq03 cam05 đạt r = 0.494
+sync_static_max_px: 5.0 # lý do: đảm bảo xe đỗ vẫn khớp (seq03 cam05 xe đỗ 2.1 px), tách đồng bộ khỏi calibration (seq01 cam03 xe đỗ 15.8 px)
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, unmatched_2d, accel_spike, floating_box, calib_cusum, sync_regression]

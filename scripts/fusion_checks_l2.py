@@ -22,7 +22,7 @@ from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
 DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
-    "min_points": 10, "match_gate_px": 120,
+    "min_points": 10, "match_gate_px": 120, "unmatched_2d_frames": 3, "max_accel_ms2": 60.0,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -217,6 +217,65 @@ def rule_template(ctx):
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
         for start, end in runs(bad):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+@rule("unmatched_2d")
+def unmatched_2d(ctx):
+    """Visible projected cuboid lacking any 2D detection within match_gate_px across cameras."""
+    th, out = ctx["th"], []
+    size = ctx["calib"]["image_size"]
+    cam_data = {
+        cam: (ctx["calib"]["intrinsic"][cam], mounts)
+        for cam, mounts in ctx["calib"]["cam_to_velo_by_frame"].items()
+    }
+    for tid, rows in ctx["tracks"].items():
+        bad = []
+        for row in sorted(rows, key=lambda r: r["frame"]):
+            idx = row["frame"]
+            visible, matched = False, False
+            for cam, (intrinsic, mounts) in cam_data.items():
+                extrinsic = velo_to_cam(mounts[idx])
+                box = project_box(row, intrinsic, extrinsic, size)
+                if box is None:
+                    continue
+                centre = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+                if not (0 <= centre[0] <= size[0] and 0 <= centre[1] <= size[1]):
+                    continue
+                visible = True
+                dets = np.array(ctx["dets"][idx].get(cam) or np.zeros((0, 4)))
+                if len(dets):
+                    centres = (dets[:, :2] + dets[:, 2:]) / 2
+                    if np.linalg.norm(centres - centre, axis=1).min() <= th["match_gate_px"]:
+                        matched = True
+                        break
+            if visible and not matched:
+                bad.append(idx)
+        for start, end in runs(bad, th["unmatched_2d_frames"]):
+            out.append(flag(ctx, "support", "unmatched_2d",
+                            f"0 2D matches >= {th['unmatched_2d_frames']}f", "", tid, start, end))
+    return out
+
+
+@rule("accel_spike")
+def accel_spike(ctx):
+    """Implausible 3-frame acceleration indicating ID swap or label jump."""
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        ordered = sorted(rows, key=lambda r: r["frame"])
+        bad_map = {}
+        for a, b, c in zip(ordered, ordered[1:], ordered[2:]):
+            if b["frame"] == a["frame"] + 1 and c["frame"] == b["frame"] + 1:
+                dt1 = max(b["t"] - a["t"], 1e-6)
+                dt2 = max(c["t"] - b["t"], 1e-6)
+                vx1, vy1 = (b["x"] - a["x"]) / dt1, (b["y"] - a["y"]) / dt1
+                vx2, vy2 = (c["x"] - b["x"]) / dt2, (c["y"] - b["y"]) / dt2
+                acc = math.hypot(vx2 - vx1, vy2 - vy1) / (0.5 * (dt1 + dt2))
+                if acc > th["max_accel_ms2"]:
+                    bad_map[b["frame"]] = acc
+        for start, end in runs(sorted(bad_map), 1):
+            peak = max(bad_map[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "label", "accel_spike", f"{peak:.0f} m/s^2", "", tid, start, end))
     return out
 
 

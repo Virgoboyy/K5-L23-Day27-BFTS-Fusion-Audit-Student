@@ -23,6 +23,9 @@ DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120, "unmatched_2d_frames": 3, "max_accel_ms2": 60.0,
+    "ground_z": -1.8, "ground_tol_m": 0.3, "floating_min_frames": 2,
+    "cusum_mu0": 2.5, "cusum_k": 1.5, "cusum_h": 8.0,
+    "sync_slope_min": 0.8, "sync_corr_min": 0.35, "sync_static_max_px": 5.0,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -276,6 +279,69 @@ def accel_spike(ctx):
         for start, end in runs(sorted(bad_map), 1):
             peak = max(bad_map[f] for f in range(start, end + 1))
             out.append(flag(ctx, "label", "accel_spike", f"{peak:.0f} m/s^2", "", tid, start, end))
+    return out
+
+
+@rule("floating_box")
+def floating_box(ctx):
+    """Cuboid bottom z - h/2 deviating from road plane ground_z beyond ground_tol_m."""
+    th, out = ctx["th"], []
+    gz, tol = th["ground_z"], th["ground_tol_m"]
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in sorted(rows, key=lambda x: x["frame"]) if abs((r["z"] - r["h"] / 2) - gz) > tol]
+        for start, end in runs(bad, th["floating_min_frames"]):
+            worst = max(abs((r["z"] - r["h"] / 2) - gz) for r in rows if start <= r["frame"] <= end)
+            out.append(flag(ctx, "label", "floating_box", f"|z_bot-({gz})|={worst:.2f} m", "", tid, start, end))
+    return out
+
+
+@rule("calib_cusum")
+def calib_cusum(ctx):
+    """One-sided CUSUM on per-frame camera median residuals to pinpoint calibration step onset."""
+    th, out = ctx["th"], []
+    mu0, k, h = th["cusum_mu0"], th["cusum_k"], th["cusum_h"]
+    for cam in sorted(ctx["calib"]["intrinsic"]):
+        per_frame = {}
+        for row in ctx["residuals"]:
+            if row["cam"] == cam:
+                per_frame.setdefault(row["frame"], []).append(row["px"])
+        s_val = 0.0
+        stats = {}
+        for f in sorted(per_frame):
+            med = float(np.median(per_frame[f]))
+            s_val = max(0.0, s_val + (med - mu0 - k))
+            if s_val > h:
+                stats[f] = s_val
+        for start, end in runs(sorted(stats), th["calib_min_frames"]):
+            peak = max(stats[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "calib", "calib_cusum",
+                            f"CUSUM max={peak:.1f} px (k={k}, h={h})", cam, "", start, end))
+    return out
+
+
+@rule("sync_regression")
+def sync_regression(ctx):
+    """Linear regression px = a * speed_ms + b per camera separating time-sync lag from static offset."""
+    th, out = ctx["th"], []
+    for cam in sorted(ctx["calib"]["intrinsic"]):
+        rows = [r for r in ctx["residuals"] if r["cam"] == cam]
+        if len(rows) < 10:
+            continue
+        static_px = [r["px"] for r in rows if not r["moving"]]
+        moving_px = [r["px"] for r in rows if r["moving"]]
+        if not static_px or not moving_px:
+            continue
+        sp = np.array([ctx["speeds"][r["track_id"]] for r in rows], float)
+        px = np.array([r["px"] for r in rows], float)
+        if float(sp.std()) <= 1.0:
+            continue
+        slope = float(np.polyfit(sp, px, 1)[0])
+        corr = float(np.corrcoef(sp, px)[0, 1])
+        static_med = float(np.median(static_px))
+        if slope > th["sync_slope_min"] and corr > th["sync_corr_min"] and static_med < th["sync_static_max_px"]:
+            frames = sorted({r["frame"] for r in rows})
+            out.append(flag(ctx, "sync", "sync_regression", f"a={slope:.2f} px/(m/s) r={corr:.2f}",
+                            cam, "", frames[0], frames[-1]))
     return out
 
 

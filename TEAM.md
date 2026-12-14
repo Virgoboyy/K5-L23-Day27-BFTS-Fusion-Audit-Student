@@ -2,38 +2,40 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): BFTS
+- Lớp / Level: Lớp A, Level 2 (`L2A`)
+- Nhánh thực hiện: B
+- Repo nhóm: [K5-L23-Day27-BFTS-Fusion-Audit-Student](https://github.com/Virgoboyy/K5-L23-Day27-BFTS-Fusion-Audit-Student)
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Danh sách 5 thành viên nhóm BFTS (giữ nguyên thứ tự bí danh `P1`–`P5` từ Day 25–26). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
-| STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
-| --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+| STT | Họ tên | MSSV | Email | Bí danh | Sequence phụ trách | Vai trò |
+| --: | ------ | ---- | ----- | ------- | ------------------ | ------- |
+| 1 | Lã Thái Hòa | 2A202603069 | lathaihoa2003@gmail.com | P1 | `sequence_01` | Người chạy lệnh & Script (`labkit --health`, `fusion_checks_l2.py` gồm cả chạy 1 lần `sequence_05`, cập nhật `flags_01..04.csv`, viết 2 luật nhánh B nếu làm) |
+| 2 | Phan Lê Hoàng Phúc | 2A202603180 | Chờ xác nhận | P2 | `sequence_02` | Trưởng guideline (phân tích `track_health_01..04.csv`, chốt `ket-qua/thresholds.yaml` kèm `# lý do:`, viết `ket-qua/check_report.md` gồm precision và tách calib/đồng bộ) |
+| 3 | Nguyễn Thế Phách | 2A202603045 | Chờ xác nhận | P3 | `sequence_03` | Trưởng nhật ký (người duy nhất ghi `ket-qua/audit_log.csv`, quản lý quỹ ≤ 30 lượt mở ảnh, ≤ 3/track, ≤ 10/seq) |
+| 4 | Trịnh Đức Mạnh | 2A202603167 | Chờ xác nhận | P4 | `sequence_04` | Trưởng QC (`ket-qua/qc6.csv`, `ket-qua/decision.md`, đối chiếu nguyên nhân gốc `LBL/MDL/SNS/PRC`, kiểm mỗi nhận định có số) |
+| 5 | Nguyễn Huy Vượng | 2A202603133 | Chờ xác nhận | P5 | `sequence_05` (hold-out T4) | Điều phối & Quản lý fork (giữ repo chung, kiểm `labkit --checkpoint`, gắn tag `lock-d27` phút 80, giữ mốc giờ, tổng hợp `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`) |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
-
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+### Quy tắc phối hợp trên CVAT
+- Mỗi sequence `01..05` chỉ dựng và mở trên đúng một máy CVAT theo phân công ở bảng trên; thành viên nào cần xác nhận cờ của sequence nào thì xem trên máy phụ trách sequence đó.
+- `P3` (Nguyễn Thế Phách) là người duy nhất cập nhật `ket-qua/audit_log.csv` để đảm bảo quỹ 30 lượt không bị đếm trùng.
+- Mọi thành viên tự viết báo cáo cá nhân kèm 3 câu Exit ticket tại `report/team/<MSSV>_<HoTen>.md` trước mốc phút 135.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
+- Xe chạy track: Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
+- Nhân chứng đang bất đồng (nếu có): Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
 
 ## Cá nhân
 
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng `report/team/MSSV_HoTen.md` (không dấu, không khoảng trắng):
 
-```text
-report/team/MSSV_HoTen.md
-```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+- `report/team/2A202603069_LaThaiHoa.md`
+- `report/team/2A202603180_PhanLeHoangPhuc.md`
+- `report/team/2A202603045_NguyenThePhach.md`
+- `report/team/2A202603167_TrinhDucManh.md`
+- `report/team/2A202603133_NguyenHuyVuong.md`

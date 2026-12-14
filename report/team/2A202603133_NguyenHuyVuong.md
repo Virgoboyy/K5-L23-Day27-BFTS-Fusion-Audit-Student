@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Huy Vượng
 - MSSV: `2A202603133`
-- Email: `Chờ xác nhận`
+- Email: `vuongvnbn1@gmail.com`
 - Bí danh & vai trò trong nhóm: `P5` — Điều phối & Quản lý fork (`sequence_05` hold-out; phụ trách repo fork công khai chung, phân công & chốt `TEAM.md`, kiểm `check_setup.py` và `labkit --checkpoint`, điều phối các mốc T1–T6, rà soát tổng thể `report/team/group_report.md` và hồ sơ nộp bài).
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

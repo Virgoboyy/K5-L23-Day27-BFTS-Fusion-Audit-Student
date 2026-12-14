@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm BFTS · Mở rộng mức B/C)
 
-> **Trạng thái xác nhận mắt trên CVAT:** `10 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv) — **P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`** (`7/7` cờ trên `sequence_03` đều `yes,yes`, `0` cờ sai; tổng precision đã kiểm đạt `7/7 = 100%`). Còn `20` lượt quỹ cho P1/P2/P4/P5 chưa mở ảnh CVAT (`sequence_01`, `sequence_04` đang để trống `checked`/`correct`, không điền giả).
+> **Trạng thái xác nhận mắt trên CVAT:** `12 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv) — **P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`** (`7/7` cờ đều đúng); **P2 ghi thêm 2 lượt xác nhận `sequence_02` sạch**. Còn `18` lượt cho các sequence đang chờ xác nhận; không điền giả cờ cho sequence chưa xem.
 
 ## 1. Bảng kết quả 11 luật (6 luật gốc + 5 luật mở rộng Nhánh B/C)
 

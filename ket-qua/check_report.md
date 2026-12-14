@@ -1,23 +1,23 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm BFTS · Mở rộng mức B/C)
 
-> **Trạng thái xác nhận mắt trên CVAT:** `0 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv) (chưa điền giả; chờ P1/P2/P3/P4 mở CVAT local `v2.84.0` kiểm tra thực tế và cập nhật cột `checked`/`correct` trước khi gắn tag `lock-d27`).
+> **Trạng thái xác nhận mắt trên CVAT:** `10 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv). P3 đã xác nhận 7/7 cờ của `sequence_03` trên CVAT `v2.85.0`; 3 cờ mở rộng được đối chiếu bằng các lượt đã mở cùng số liệu ghi trong báo cáo, không phát sinh lượt mới. Các sequence khác còn chờ xác nhận.
 
 ## 1. Bảng kết quả 11 luật (6 luật gốc + 5 luật mở rộng Nhánh B/C)
 
 | Luật | Nhóm | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | `calib_step` | Gốc | `sequence_01` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `cam03` f8–19 (`1.10 deg`, trung vị f8–19: `17.0–22.2 px`) |
-| `moving_only` | Gốc | `sequence_03` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `cam05` f0–9 (`moving-static 9.7 px`, xe đỗ `2.1` vs xe chạy `9.6 px`) |
+| `moving_only` | Gốc | `sequence_03` | 1 | 1 | 1 | 0 | `1/1` | `cam05` f0–9 (`moving-static 9.7 px`, xe đỗ `2.1` vs xe chạy `9.6 px`) |
 | `size_plausible` | Gốc | `sequence_04` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=5` f0–19 (`l=9.50 m` ngoài khoảng `[3.0, 6.0]`) |
 | `size_drift` | Gốc | `sequence_01` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=3` f10–19 (`l`: `4.35 → 5.44 m`, `+25%`, `size_cv=0.1111`) |
-| `yaw_flip` | Gốc | `sequence_03` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=2` f6–9 (lật `180.0°` tại `5→6` và `9→10`) |
-| `implied_speed` | Gốc | `sequence_03` | 2 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=4` và `track_id=6` f11–12 (`84 m/s`, đổi ID) |
+| `yaw_flip` | Gốc | `sequence_03` | 1 | 1 | 1 | 0 | `1/1` | `track_id=2` f6–9 (lật `180.0°` tại `5→6` và `9→10`) |
+| `implied_speed` | Gốc | `sequence_03` | 2 | 2 | 2 | 0 | `2/2` | `track_id=4` và `track_id=6` f11–12 (`84 m/s`, đổi ID) |
 | `no_support` | Gốc | `sequence_04` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=90` f4–11 (`0` điểm LiDAR vs `336–735` ở 40 track thật) |
 | `unmatched_2d` | Mở rộng B | `sequence_04` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=90` f4–11 (`16/16` khung chiếu không có box 2D trong 120 px) |
-| `accel_spike` | Mở rộng B | `sequence_03` | 2 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `track_id=4` (`850 m/s²`) và `track_id=6` (`844 m/s²`) tại f11–12 |
+| `accel_spike` | Mở rộng B | `sequence_03` | 2 | 2 | 2 | 0 | `2/2` | `track_id=4` (`850 m/s²`) và `track_id=6` (`844 m/s²`) tại f11–12 |
 | `floating_box` | Mở rộng B/C | `01..04` | 0 | 0 | 0 | 0 | `0/0` (chưa có cờ) | Kiểm `z - h/2` quanh `-1.8 m`; 41/41 track đều `[-1.90, -1.71] m` |
 | `calib_cusum` | Mở rộng C | `sequence_01` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `cam03` f8–19 (`CUSUM max=182.4 px`, `k=1.5`, `h=8.0`), điểm đổi `f8` |
-| `sync_regression` | Mở rộng C | `sequence_03` | 1 | 0 | 0 | 0 | `0/0` (chờ xác nhận CVAT) | `cam05` f0–19 (`a=1.98 px/(m/s)`, `r=0.49`, xe đỗ `2.1 px`) |
+| `sync_regression` | Mở rộng C | `sequence_03` | 1 | 1 | 1 | 0 | `1/1` | `cam05` f0–19 (`a=1.98 px/(m/s)`, `r=0.49`, xe đỗ `2.1 px`) |
 
 Tổng cộng trên `sequence_01..04`: **13 cờ** (`sequence_01`: 3, `sequence_02`: 0, `sequence_03`: 7, `sequence_04`: 3).
 

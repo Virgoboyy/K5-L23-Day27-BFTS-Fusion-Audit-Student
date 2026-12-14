@@ -15,7 +15,7 @@
   - Tổng cờ phát hiện trên `sequence_01..04`: **13 cờ** (`sequence_01`: 3, `sequence_02`: **0 cờ sai**, `sequence_03`: 7, `sequence_04`: 3).
   - Calibration (`seq01 cam03 f8–19`): xe đỗ lệch `15.84 px` (`f8–19: 17.0–19.5 px`), xe chạy lệch `13.28 px` (`f8–19: 18.3–22.2 px`), OLS `a = -0.127`, `CUSUM hit = f8` (`max = 182.4 px`), quét yaw xe đỗ `-0.90°` đưa dư về `2.24 px`.
   - Đồng bộ (`seq03 cam05 f0–19`): xe đỗ khớp `2.08 px`, xe chạy lệch `9.59 px` (`f0–9: 8.8–15.5 px`), OLS `a = 1.981 px/(m/s)` (`r = 0.494`), ước lượng độ trễ `Δt = 179.4 ms` (`95% CI [163.9, 188.7] ms`).
-- **Quỹ lượt mở ảnh đã dùng**: `12 / 30` lượt trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv) (**P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`**, đạt `7/7` cờ đúng = `100%` precision và `3/3` nhóm lỗi = `100%` recall trên phần đã xác nhận; **P2 đã mở thêm `2` lượt đối chứng `sequence_02` trên `cam01`** xác nhận sạch `Release`; còn `18` lượt quỹ cho `sequence_01, 04, 05`, tuyệt đối không điền giả).
+- **Quỹ lượt mở ảnh đã dùng**: `15 / 30` lượt trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv) (**P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`**, đạt `7/7` cờ đúng = `100%` precision và `3/3` nhóm lỗi = `100%` recall trên phần đã xác nhận; **P2 đã mở thêm `2` lượt đối chứng `sequence_02` trên `cam01`** xác nhận sạch `Release`; **P5 đã xác nhận `3` lượt cho `sequence_05` trên CVAT `2.85.0` Task 42**, đạt `6/6` cờ hold-out đúng; còn `15` lượt quỹ cho `sequence_01, 04`, tuyệt đối không điền giả).
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -46,5 +46,5 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong [ket
 
 ## 5. Tổng hợp đóng góp và phần nâng cao
 
-- Đóng góp cá nhân và 3 câu Exit ticket của từng thành viên nằm trong `report/team/<MSSV>_<HoTen>.md` (đã hoàn thiện **`4/5`** báo cáo: [2A202603069_LaThaiHoa.md](2A202603069_LaThaiHoa.md), [2A202603180_PhanLeHoangPhuc.md](2A202603180_PhanLeHoangPhuc.md), [2A202603045_NguyenThePhach.md](2A202603045_NguyenThePhach.md), [2A202603167_TrinhDucManh.md](2A202603167_TrinhDucManh.md); đang chờ báo cáo cá nhân của P5 `2A202603133_NguyenHuyVuong.md`).
+- Đóng góp cá nhân và 3 câu Exit ticket của từng thành viên nằm trong `report/team/<MSSV>_<HoTen>.md` (đã hoàn thiện đủ **`5/5`** báo cáo: [2A202603069_LaThaiHoa.md](2A202603069_LaThaiHoa.md), [2A202603180_PhanLeHoangPhuc.md](2A202603180_PhanLeHoangPhuc.md), [2A202603045_NguyenThePhach.md](2A202603045_NguyenThePhach.md), [2A202603167_TrinhDucManh.md](2A202603167_TrinhDucManh.md), [2A202603133_NguyenHuyVuong.md](2A202603133_NguyenHuyVuong.md)).
 - **Phần cộng điểm Xưởng tính năng CVAT (+10)**: Đã xây dựng công cụ **Fusion Doctor 4-trong-1** tại [ket-qua/tinh-nang/fusion_doctor.py](../../ket-qua/tinh-nang/fusion_doctor.py) và hồ sơ [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md) (giảm frame duyệt `80 → 16`, Phép thử ngược bắt `3/3` lỗi `>= 0.5°`, tích hợp `cvat_sdk` tạo task 2D `D27-BFTS-seq01-suspect-2D` ID `70` kèm `5` CVAT Issues).

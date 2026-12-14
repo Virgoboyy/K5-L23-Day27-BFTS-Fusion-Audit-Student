@@ -1,0 +1,7 @@
+seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
+sequence_05,calib,cam01,,12,19,calib_step,0.75 deg,,
+sequence_05,label,,3,14,15,implied_speed,95 m/s,,
+sequence_05,label,,8,14,15,implied_speed,91 m/s,,
+sequence_05,label,,3,14,15,accel_spike,947 m/s^2,,
+sequence_05,label,,8,14,15,accel_spike,943 m/s^2,,
+sequence_05,calib,cam01,,12,19,calib_cusum,"CUSUM max=72.8 px (k=1.5, h=8.0)",,

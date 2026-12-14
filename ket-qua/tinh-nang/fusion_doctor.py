@@ -4,7 +4,7 @@ Chạy phân tích trên sequence_01..04 (không chạm sequence_05 hold-out, 0 
   python ket-qua/tinh-nang/fusion_doctor.py --data data --flags-dir ket-qua --out-dir ket-qua/tinh-nang
 
 Tùy chọn đẩy task ảnh 2D chỉ gồm frame nghi ngờ kèm CVAT Issues qua cvat_sdk:
-  $env:CVAT_USER="zeusit"; $env:CVAT_PASSWORD="..."
+  $env:CVAT_USER="<cvat-user>"; $env:CVAT_PASSWORD="<cvat-password>"
   python ket-qua/tinh-nang/fusion_doctor.py --data data --flags-dir ket-qua --out-dir ket-qua/tinh-nang --push-suspect-2d sequence_01 --zip-dir ../d27-cvat --group BFTS --host http://localhost:8080
 """
 import argparse

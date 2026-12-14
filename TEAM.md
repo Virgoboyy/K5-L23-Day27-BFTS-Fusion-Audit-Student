@@ -26,9 +26,9 @@ Danh sách 5 thành viên nhóm BFTS (giữ nguyên thứ tự bí danh `P1`–`
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
-- Xe chạy track: Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
-- Nhân chứng đang bất đồng (nếu có): Chờ ghi nhận sau khi mở `seq01` frame 0 trên CVAT
+- Xe đỗ track: `track_id=4` (`v = 0.36 m/s`, `l = 4.35 m`)
+- Xe chạy track: `track_id=7` (`v = 13.05 m/s`, `l = 4.78 m`)
+- Nhân chứng đang bất đồng (nếu có): Không có bất đồng ở frame 0 — trên CVAT `v2.84.0` Task `69` (`D27-BFTS-seq01`), cả 3 nhân chứng (đám mây điểm LiDAR, hộp cuboid 3D và khung dây chiếu lên `cam01`/`cam03`/`cam05`) đều khớp nhau (lượt làm quen T1, không tính vào quỹ 30 lượt).
 
 ## Cá nhân
 

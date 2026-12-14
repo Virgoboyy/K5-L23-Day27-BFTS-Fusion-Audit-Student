@@ -1,25 +1,25 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm BFTS · Mở rộng mức B/C)
 
-> **Trạng thái xác nhận mắt trên CVAT:** `15 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv) — **P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`** (`7/7` cờ đều đúng); **P2 ghi thêm 2 lượt xác nhận `sequence_02` sạch**; **P5 đã xác nhận `3` lượt cho `sequence_05` (hold-out, Task 42, `6/6` cờ đúng)**. Còn `15` lượt quỹ cho `sequence_01` và `sequence_04`; không điền giả cờ cho sequence chưa xem.
+> **Trạng thái xác nhận mắt trên CVAT:** `18 / 30` lượt đã ghi trong [audit_log.csv](audit_log.csv) — **P1 đã xác nhận `3` lượt cho `sequence_01` trên CVAT `2.84.0` Task `69`** (`3/3` cờ đều đúng); **P2 ghi `2` lượt xác nhận `sequence_02` sạch**; **P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`** (`7/7` cờ đều đúng); **P5 đã xác nhận `3` lượt cho `sequence_05` (hold-out, Task `42`, `6/6` cờ đúng)**. Còn `12` lượt quỹ cho `sequence_04`; không điền giả cờ cho sequence chưa xem.
 
 ## 1. Bảng kết quả 11 luật (6 luật gốc + 5 luật mở rộng Nhánh B/C)
 
 | Luật              | Nhóm        | Sequence      | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem)   | Ghi chú                                                                                          |
 | ----------------- | ----------- | ------------- | -----: | -----: | ---: | --: | ------------------------- | ------------------------------------------------------------------------------------------------ |
-| `calib_step`      | Gốc         | `sequence_01` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `cam03` f8–19 (`1.10 deg`, trung vị f8–19: `17.0–22.2 px`)                                       |
+| `calib_step`      | Gốc         | `sequence_01` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `cam03` f8–19 (`1.10 deg`, trung vị f8–19: `17.0–22.2 px`, P1 xác nhận CVAT Task 69)             |
 | `moving_only`     | Gốc         | `sequence_03` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `cam05` f0–9 (`moving-static 9.7 px`, P3 xác nhận CVAT `10/10`)                                  |
 | `size_plausible`  | Gốc         | `sequence_04` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `track_id=5` f0–19 (`l=9.50 m` ngoài khoảng `[3.0, 6.0]`)                                        |
-| `size_drift`      | Gốc         | `sequence_01` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `track_id=3` f10–19 (`l`: `4.35 → 5.44 m`, `+25%`, `size_cv=0.1111`)                             |
+| `size_drift`      | Gốc         | `sequence_01` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `track_id=3` f10–19 (`l`: `4.35 → 5.44 m`, `+25%`, `size_cv=0.1111`, P1 xác nhận CVAT Task 69)   |
 | `yaw_flip`        | Gốc         | `sequence_03` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `track_id=2` f6–9 (lật `180.0°` tại `5→6` và `9→10`, P3 xác nhận CVAT)                           |
 | `implied_speed`   | Gốc         | `sequence_03` |      2 |      2 |    2 |   0 | `2/2 (100%)`              | `track_id=4` và `track_id=6` f11–12 (`84 m/s`, đổi ID, P3 xác nhận CVAT)                         |
 | `no_support`      | Gốc         | `sequence_04` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `track_id=90` f4–11 (`0` điểm LiDAR vs `336–735` ở 40 track thật)                                |
 | `unmatched_2d`    | Mở rộng B   | `sequence_04` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `track_id=90` f4–11 (`16/16` khung chiếu không có box 2D trong 120 px)                           |
 | `accel_spike`     | Mở rộng B   | `sequence_03` |      2 |      2 |    2 |   0 | `2/2 (100%)`              | `track_id=4` (`850 m/s²`) và `track_id=6` (`844 m/s²`) tại f11–12 (cặp đổi ID T4/T6 đã xác nhận) |
 | `floating_box`    | Mở rộng B/C | `01..04`      |      0 |      0 |    0 |   0 | `0/0` (chưa có cờ)        | Kiểm `z - h/2` quanh `-1.8 m`; 41/41 track đều `[-1.90, -1.71] m`                                |
-| `calib_cusum`     | Mở rộng C   | `sequence_01` |      1 |      0 |    0 |   0 | `0/0` (chờ xác nhận CVAT) | `cam03` f8–19 (`CUSUM max=182.4 px`, `k=1.5`, `h=8.0`), điểm đổi `f8`                            |
+| `calib_cusum`     | Mở rộng C   | `sequence_01` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `cam03` f8–19 (`CUSUM max=182.4 px`, `k=1.5`, `h=8.0`), điểm đổi `f8` (P1 xác nhận CVAT Task 69)  |
 | `sync_regression` | Mở rộng C   | `sequence_03` |      1 |      1 |    1 |   0 | `1/1 (100%)`              | `cam05` f0–19 (`a=1.98 px/(m/s)`, `r=0.49`, chữ ký đồng bộ đã xác nhận CVAT)                     |
 
-Tổng cộng trên `sequence_01..04`: **13 cờ** (`sequence_01`: 3, `sequence_02`: 0, `sequence_03`: 7, `sequence_04`: 3). Đã xác nhận mắt trên CVAT: **7/7 cờ** ở `sequence_03` (`Precision = 7/7 = 100.0%`, `0` cờ sai); `sequence_01` (3 cờ) và `sequence_04` (3 cờ) còn `0/0` chờ lượt mở CVAT.
+Tổng cộng trên `sequence_01..04`: **13 cờ** (`sequence_01`: 3, `sequence_02`: 0, `sequence_03`: 7, `sequence_04`: 3). Đã xác nhận mắt trên CVAT: **10/10 cờ** ở `sequence_01` (`3/3`) và `sequence_03` (`7/7`) (`Precision = 10/10 = 100.0%`, `0` cờ sai; tính cả hold-out `sequence_05` là **`16/16 = 100.0%`**); chỉ còn `sequence_04` (3 cờ) chờ lượt mở CVAT.
 
 ## 2. Sequence sạch (`sequence_02`) và các ngưỡng/luật đã điều chỉnh
 
@@ -53,6 +53,6 @@ Tổng cộng trên `sequence_01..04`: **13 cờ** (`sequence_01`: 3, `sequence_
 ## 4. Ước lượng Recall & Kiểm chứng AI
 
 - **Recall (mở rộng C):**
-  - **Trên dữ liệu đã xác nhận mắt CVAT (`sequence_03`, P3 kiểm `10/10` lượt):** bắt đủ **`3/3` nhóm lỗi xác nhận** (`cam05` đồng bộ, `T2` lật hướng `yaw_flip`, `T4↔T6` đổi ID tại f11–12) tương ứng **`7/7` cờ (`Recall = 100.0%`, `Precision = 7/7 = 100.0%`)**, không bỏ sót track/khung nào được P3 ghi trong [audit_log.csv](audit_log.csv).
-  - **`sequence_01` & `sequence_04`:** đang ghi `0/0 (chờ xác nhận mắt trên CVAT)`; trên kiểm chứng định lượng tự động của `seq01..04`, bộ 11 luật đã phủ toàn bộ các dạng lỗi dữ liệu số gồm lệch calib `seq01 cam03`, size drift `seq01 T3`, lệch đồng bộ `seq03 cam05`, yaw flip `seq03 T2`, ID swap `seq03 T4/T6`, size ngoài khoảng `seq04 T5`, và box ma `seq04 T90`, đồng thời `0` cờ sai trên `seq02`.
+  - **Trên dữ liệu đã xác nhận mắt CVAT (`sequence_01`: P1 kiểm `3` lượt, `sequence_03`: P3 kiểm `10/10` lượt):** bắt đủ **`5/5` nhóm lỗi xác nhận** trên tập thực hành (`seq01`: `cam03` calibration, `T3` `size_drift`; `seq03`: `cam05` đồng bộ, `T2` `yaw_flip`, `T4↔T6` ID swap) tương ứng **`10/10` cờ (`Recall = 100.0%`, `Precision = 10/10 = 100.0%`)**, không bỏ sót track/khung nào trong [audit_log.csv](audit_log.csv); trên hold-out `sequence_05` (P5 kiểm `3` lượt Task `42`) bắt đủ **`2/2` nhóm lỗi / `6/6` cờ (`Recall = 100.0%`, `Precision = 6/6 = 100.0%`)**.
+  - **`sequence_04`:** đang ghi `0/0 (chờ xác nhận mắt trên CVAT)`; trên kiểm chứng định lượng tự động của `seq01..04`, bộ 11 luật đã phủ toàn bộ các dạng lỗi dữ liệu số gồm lệch calib `seq01 cam03`, size drift `seq01 T3`, lệch đồng bộ `seq03 cam05`, yaw flip `seq03 T2`, ID swap `seq03 T4/T6`, size ngoài khoảng `seq04 T5`, và box ma `seq04 T90`, đồng thời `0` cờ sai trên `seq02`.
 - **Quy định AI (`RULES.md`):** Chỉ dùng AI phân tích trên tệp số liệu JSON/PCD/CSV và mã nguồn Python, **không** đưa ảnh `.jpg` vào AI; toàn bộ ngưỡng, độ lệch px, CUSUM và hồi quy đều được kiểm chứng lại bằng script cục bộ chạy trực tiếp trên `data/sequence_01..04`.

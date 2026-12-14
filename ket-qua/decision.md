@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27 (Nhóm BFTS · Trưởng QC: P4 Trịnh Đức Mạnh)
 
-> **Lưu ý kiểm chứng bằng mắt:** Mọi quyết định dưới đây đều được rà soát nhất quán giữa `track_health_01..04.csv`, `flags_01..04.csv` (`13` cờ), `flags_holdout.csv` (`6` cờ, chạy đúng 1 lần trên `sequence_05` bằng `ket-qua/thresholds.yaml` giữ nguyên sau tag `lock-d27`), `check_report.md` và `qc6.csv`. Hiện `audit_log.csv` đang ở `12/30` lượt mở ảnh: **P3 đã xác nhận `10/10` lượt cho `sequence_03` trên CVAT `2.85.0`** (`7/7` cờ trên `sequence_03` là `yes,yes`, đã cập nhật `flags_confirmed` trên 3 dòng `sequence_03` trong `qc6.csv`) và **P2 đã mở `2` lượt đối chứng cho `sequence_02` (`f0 T7`, `f6 T1` trên `cam01`)** xác nhận sạch `Release`; còn `18/30` lượt quỹ cho `sequence_01, 04, 05` (tuyệt đối không ghi giả trước khi xem thật).
+> **Lưu ý kiểm chứng bằng mắt:** Mọi quyết định dưới đây đều được rà soát nhất quán giữa `track_health_01..04.csv`, `flags_01..04.csv` (`13` cờ), `flags_holdout.csv` (`6` cờ `yes,yes`, chạy đúng 1 lần trên `sequence_05` bằng `ket-qua/thresholds.yaml` giữ nguyên sau tag `lock-d27`), `check_report.md` và `qc6.csv`. Hiện `audit_log.csv` đang ở `15/30` lượt mở ảnh: **P3 đã xác nhận `10/10` lượt cho `sequence_03`** (`7/7` cờ `yes,yes`), **P2 đã mở `2` lượt đối chứng cho `sequence_02`** (`Release`), và **P5 đã mở `3` lượt cho `sequence_05` trên CVAT `2.85.0` Task 42** (`6/6` cờ `flags_holdout.csv` đều `yes,yes`, đã cập nhật `flags_confirmed = 6, 4, 4` trong `qc6.csv`); còn `15/30` lượt quỹ cho `sequence_01, 04` (tuyệt đối không ghi giả trước khi xem thật).
 
 ## 1. Bảng quyết định theo đơn vị nhỏ nhất
 
@@ -19,9 +19,9 @@
 | `sequence_04` | `track_id=90` (`cam01`, `cam05`), frame `4–11` | **Rework** | `MDL` *(hoặc `LBL`)* | Box ma (`ghost`): `no_support` với `0` điểm LiDAR trong `8` frame liên tiếp (so với `346–735` điểm trên `10` track thật của `seq04`); `unmatched_2d` với `0/16` khung chiếu khớp 2D trong cổng `120 px`; `median_residual_px` rỗng | Xóa hoàn toàn `track_id=90` (`f4–11`) và rà bước lọc hậu xử lý mô hình tiền gán nhãn (`min_points >= 10`); xác nhận bằng `2` lượt CVAT (`f4 cam01`, `f8 cam05`) |
 | `sequence_04` | `track_id=5` (`cam01`, `cam05`), frame `0–19` | **Rework** | `LBL` | `size_plausible`: `l = 9.50 m` (vượt xa khoảng xe con `[3.0, 6.0] m`) trong khi `w = 1.77 m`, `h = 1.50 m` đúng chuẩn xe con (`357–386` điểm LiDAR); `median_residual_px = 8.5 px` (cao nhất `seq04`, gấp `2–5×` nền `1.5–4.4 px`) | Mở `1` lượt CVAT (`f0 T5 cam01`) xác nhận: nếu gộp 2 xe / kéo quá dài thì cắt lại cuboid về chuẩn xe con (`l ∈ [3.0, 6.0] m`, `res <= 5 px`); nếu là xe đặc thù thì gắn đúng lớp ngoài `car` |
 | `sequence_05` | `cam01`, frame `0–11` | **Release** | — | Trung vị từng frame `1.55–2.90 px` (`static = 2.31 px`, `moving = 2.08 px`), trước bước nhảy `f12` | Phát hành riêng đoạn `f0–11` của `cam01` |
-| `sequence_05` | `cam01`, frame `12–19` | **Rework** | `SNS` | `calib_step = 0.75 deg`, `calib_cusum hit = f12` (`CUSUM max = 72.8 px`), trung vị `f12–19` nhảy lên `12.37–14.55 px` (`static = 13.40 px` vs `moving = 12.41 px`, OLS `a = -0.197 ≈ 0`); quét yaw xe đỗ `-0.70°` giảm dư từ `13.40 px` về `2.04 px` | Hiệu chuẩn lại ngoại tham số `cam01` (`-0.70°`) từ `f12–19`; mở lại khi độ lệch trung vị `<= 0.5°` (`~9 px`) và xác nhận `2` lượt CVAT (`f12 T1`, `f12 T7` trên `cam01`) |
+| `sequence_05` | `cam01`, frame `12–19` | **Rework** | `SNS` | `calib_step = 0.75 deg`, `calib_cusum hit = f12` (`CUSUM max = 72.8 px`), trung vị `f12–19` nhảy lên `12.37–14.55 px` (`static = 13.40 px` vs `moving = 12.41 px`, OLS `a = -0.197 ≈ 0`); quét yaw xe đỗ `-0.70°` giảm dư từ `13.40 px` về `2.04 px` | Hiệu chuẩn lại ngoại tham số `cam01` (`-0.70°`) từ `f12–19`; P5 đã xác nhận CVAT Task 42 (`f12 T1`, `f12 T7` trên `cam01`); mở lại khi độ lệch trung vị `<= 0.5°` (`~9 px`) |
 | `sequence_05` | `cam03`, `cam05` — 8 track sạch (`T1–2, T4–7, T9–10`), `f0–19` | **Release** | — | `cam03`: đỗ `2.29 px`, chạy `2.62 px` (`a = 0.037`); `cam05`: đỗ `2.18 px`, chạy `2.09 px` (`a = -0.040`); `0` cờ calib/sync; `8/10` track `size_cv = 0.0000`, `max_yaw_jump = 0.0°`, `332–408` điểm LiDAR | Không cần hiệu chỉnh `cam03`/`cam05` hay `8` track này |
-| `sequence_05` | Cặp `track_id=3, 8` (`cam01`, `cam03`, `cam05`), từ `f14→15` (`f15–19`) | **Rework** | `LBL` | `implied_speed = 95 / 91 m/s` (> `50 m/s`), `accel_spike = 947 / 943 m/s²` (> `60 m/s²`); tại `f14→15` xe đỗ `T3` `(18.91, -6.07, l=4.402 m)` và xe chạy `T8` `(14.28, 1.79, l=4.312 m)` tráo hoàn toàn vị trí & kích thước (`size_cv = 0.0089 / 0.0090`) | Tách và đổi lại đúng `track_id` `T3 ↔ T8` từ `f15–19`; mở lại khi `implied_speed <= 50 m/s`, `accel <= 60 m/s²`, `size_cv = 0.0` và xác nhận `1` lượt CVAT (`f15 T3 cam03`) |
+| `sequence_05` | Cặp `track_id=3, 8` (`cam01`, `cam03`, `cam05`), từ `f14→15` (`f15–19`) | **Rework** | `LBL` | `implied_speed = 95 / 91 m/s` (> `50 m/s`), `accel_spike = 947 / 943 m/s²` (> `60 m/s²`); tại `f14→15` xe đỗ `T3` `(18.91, -6.07, l=4.402 m)` và xe chạy `T8` `(14.28, 1.79, l=4.312 m)` tráo hoàn toàn vị trí & kích thước (`size_cv = 0.0089 / 0.0090`) | Tách và đổi lại đúng `track_id` `T3 ↔ T8` từ `f15–19`; P5 đã xác nhận CVAT Task 42 (`f15 T3 cam03`); mở lại khi `implied_speed <= 50 m/s`, `accel <= 60 m/s²`, `size_cv = 0.0` |
 
 ## 2. Đối chiếu nguyên nhân gốc (`LBL / MDL / SNS / PRC`) & rà soát nhất quán QC (`seq01..05`)
 
@@ -37,21 +37,18 @@
 | 8 | Lệch góc xoay `cam01` từ `f12` (`seq05` hold-out) | `calib_step`, `calib_cusum` | `0.75 deg`, `CUSUM f12 = 72.8 px`, `f12–19` đỗ `13.40` vs chạy `12.41 px`, yaw `-0.70° → 2.04 px` | **`SNS`** (cảm biến / ngoại tham số) | Khớp (`calib_step_frame=12`, `sync=khong`, `SNS`) |
 | 9 | Đổi ID `T3 ↔ T8` `f14–15` (`seq05` hold-out) | `implied_speed`, `accel_spike` | `95 / 91 m/s`, `947 / 943 m/s²`, `l` tráo `4.402 ↔ 4.312 m` | **`LBL`** (người gán nhãn) | Khớp (`cam01/03/05`, chỉ tách `T3↔T8`) |
 
-## 3. Thực trạng và kế hoạch xác nhận mắt trên CVAT (`12/30` đã dùng, `9/30` lượt dự kiến còn lại)
+## 3. Thực trạng và kế hoạch xác nhận mắt trên CVAT (`15/30` đã dùng, `6/30` lượt dự kiến còn lại)
 
-Giữ nguyên tắc `<= 3` lượt/track, `<= 10` lượt/sequence, tổng `<= 30` lượt. Mọi lượt mở thực tế gửi `P3` (Nguyễn Thế Phách) ghi duy nhất vào `ket-qua/audit_log.csv`:
+Giữ nguyên tắc `<= 3` lượt/track, `<= 10` lượt/sequence, tổng `<= 30` lượt. Mọi lượt mở thực tế đều ghi trong `ket-qua/audit_log.csv`:
 
 - **`sequence_02` (`P2`, ĐÃ XONG `2` lượt trong `audit_log.csv`)**: P2 đã mở xác nhận `(f0, T7, cam01)` (xác nhận `T7–T9` gần nhau không lỗi nhãn, calib/sync/yaw sạch) và `(f6, T1, cam01)` (xe đỗ lún nhẹ `9 cm` dưới ngưỡng `30 cm`, xác nhận `Release`).
 - **`sequence_03` (`P3`, ĐÃ XONG `10/10` lượt trong `audit_log.csv`)**: P3 đã mở xác nhận trên CVAT `2.85.0` (`T4` 3/3 lượt, `T2` 3/3 lượt, `T7` 3/3 lượt, `T6` 1/3 lượt), xác nhận toàn bộ `7/7` cờ (`moving_only`, `yaw_flip`, `implied_speed`, `accel_spike`, `sync_regression`), `0` cờ sai.
+- **`sequence_05` (`P5`, ĐÃ XONG `3` lượt trong `audit_log.csv` sau `lock-d27`)**: P5 đã mở xác nhận trên CVAT `2.85.0` Task 42 `(f12, T1, cam01)`, `(f12, T7, cam01)` (tách calibration `SNS`), và `(f15, T3, cam03)` (đổi ID `T3 ↔ T8`, `LBL`), xác nhận toàn bộ `6/6` cờ `flags_holdout.csv` đều đúng (`yes,yes`).
 - **`sequence_01` (`P1`, dự kiến `3` lượt — chờ mở)**: `(f8, T4, cam03)` + `(f8, T7, cam03)` (xác nhận `calib_step` trên xe đỗ & xe chạy), `(f14, T3, cam01)` (`size_drift`).
-- **`sequence_04` (`P4` — Trịnh Đức Mạnh, 3 lượt)**:
+- **`sequence_04` (`P4` — Trịnh Đức Mạnh, 3 lượt — chờ mở)**:
   1. `(f0, T5, cam01)` — kiểm tra `size_plausible` (`l=9.50 m, res=8.5 px`).
   2. `(f4, T90, cam01)` — kiểm tra `no_support` + `unmatched_2d` (box ma không có xe & 0 điểm LiDAR).
   3. `(f8, T90, cam05)` — xác nhận chéo trên góc nhìn `cam05` giữa khoảng `f4–11`.
-- **`sequence_05` (`P5` / `P1`, 3 lượt sau `lock-d27`)**:
-  1. `(f12, T1, cam01)` — xác nhận `calib_step` trên xe đỗ (`f12–19`).
-  2. `(f12, T7, cam01)` — xác nhận `calib_step` trên xe chạy (`cam01` lệch đồng đều cả xe đỗ & chạy → `SNS`).
-  3. `(f15, T3, cam03)` — xác nhận `ID swap` `T3 ↔ T8` ngay sau bước nhảy `f14→15` (`LBL`).
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.

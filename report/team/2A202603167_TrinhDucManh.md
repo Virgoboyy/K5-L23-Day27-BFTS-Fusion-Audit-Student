@@ -17,12 +17,11 @@
   - `car_size_range.l = [3.0, 6.0]` m: trên `41` track của `track_health_01..04.csv`, `40/41` track có `l_mean ∈ [4.21, 4.90] m`; chỉ riêng `seq04 T5` đạt `l_mean = 9.50 m` (ngoài biên trên `+58%`), tách tuyệt đối không sinh cờ sai trên `seq02` sạch (`l ∈ [4.21, 4.63] m`).
   - `min_points: 10`, `no_support_frames: 3` và luật mở rộng `unmatched_2d_frames: 3`: trên `40/41` track thật số điểm LiDAR nằm trong `[336, 735]` điểm/frame và luôn khớp box 2D, còn `seq04 T90` có đúng `0` điểm LiDAR trong `8` frame liên tiếp (`f4–11`) và `0/16` khung chiếu khớp 2D (`median_residual_px` rỗng).
   - Giữ nguyên tiêu chí lô `calib_deg: 0.5` (`~9 px` tại `fx = 1000 px`), đồng thời dùng phân bố nền `sequence_02` (`1.60–3.06 px`) và `sequence_04` (`1.46–4.43 px`) làm chuẩn xác minh điều kiện mở lại (`Rework -> Release`).
-- **Cờ trọng tâm phụ trách trên `sequence_04` (đối chiếu số liệu và kế hoạch `3` lượt mở CVAT)**:
-  - Trạng thái hiện tại: `ket-qua/audit_log.csv` đang là `0/30` lượt (nhóm giữ nguyên tắc không điền giả khi chưa xem ảnh thật trên CVAT local).
-  - Ba cờ của `sequence_04` (`flags_04.csv`) đã phân tích định lượng và chốt kế hoạch mở đúng `3` lượt CVAT (gửi `P3` ghi `audit_log.csv` sau khi xem):
-    1. `size_plausible` — `sequence_04`, `frame 0`, `track_id=5`, `cam01`: `l = 9.50 m`, `w = 1.77 m`, `h = 1.50 m`, `median_residual_px = 8.5 px` (cao nhất `seq04`, gấp `2–5×` mức `1.5–4.4 px` của các track khác) → khả năng cao là lỗi `LBL` (kéo dài quá mức cuboid xe con / gộp 2 xe đỗ sát nhau hoặc gán nhầm lớp `car`).
-    2. `no_support` + `unmatched_2d` — `sequence_04`, `frame 4`, `track_id=90`, `cam01`: `0` điểm LiDAR (`f4–11`) và `0/16` khớp 2D → box ma (`ghost`), mã `MDL`/`LBL`.
-    3. Xác nhận chéo `sequence_04`, `frame 8`, `track_id=90`, `cam05`: kiểm chứng trên camera thứ hai ở giữa đoạn `f4–11` rằng hoàn toàn không có xe thật để chốt xóa `T90`.
+- **Cờ đã xem và xác nhận trực quan trên CVAT (`sequence_04`, Task `42` trên CVAT `2.81.0`, `3` lượt — `3/3` cờ đúng)**:
+  - Đã đóng gói `../d27-cvat/seq04.zip`, đẩy đủ `11` Track vào task `D27-BFTS-seq04` (Task `42`) và mở đúng `3` lượt (ghi đủ `3` dòng trong `ket-qua/audit_log.csv`, nâng tổng quỹ nhóm lên `21/30` lượt, hoàn tất `5/5` sequence):
+    1. `size_plausible` — `sequence_04`, `frame 0`, `track_id=5`, `cam01` (**đúng**): trên 3D/Top/Side hộp `T5` (`l = 9.50 m`, `w = 1.77 m`, `h = 1.50 m`, `res = 8.5 px`) kéo dài gấp đôi cụm điểm LiDAR xe con (hai đầu hộp rỗng), trên `cam01` chỉ là `1` xe con thường → xác nhận lỗi nhãn **`LBL`**.
+    2. `no_support` + `unmatched_2d` — `sequence_04`, `frame 4`, `track_id=90`, `cam01` (**đúng**): hộp `T90` (`4.5 × 1.8 × 1.5 m`) hoàn toàn trống trơn không có điểm LiDAR thân xe (`0` điểm phía trên mặt đường) và không có xe trên ảnh `cam01` → xác nhận box ma (`ghost`, **`MDL`/`LBL`**).
+    3. Xác nhận chéo `sequence_04`, `frame 8`, `track_id=90`, `cam05` (**đúng**): tại `f8` hộp `T90` tiếp tục trống `0` điểm LiDAR thân xe và không có xe trên ảnh `cam05` → chốt xóa box ma `T90` (`f4–11`).
 - **Một lần đổi ý khi thấy số liệu mới**:
   - **Đổi ý về đơn vị quyết định trên `sequence_04` và nguyên nhân của `T5`**: Ban đầu khi thấy `flags_04.csv` báo `3` cờ (`size_plausible` ở `T5`, `no_support` và `unmatched_2d` ở `T90`), tôi dự định đưa ra quyết định **Rework cả `sequence_04`** (hoặc Rework chung cả 3 camera). Tuy nhiên khi đối chiếu kỹ `track_health_04.csv` và thống kê từng camera trong `check_report.md`, số liệu cho thấy:
     - Cả 3 camera của `sequence_04` đều sạch calibration và đồng bộ (`cam01`: đỗ `2.58 px`, chạy `2.09 px`, `a = -0.084`; `cam03`: đỗ `1.79 px`, chạy `2.92 px`, `a = 0.089`; `cam05`: đỗ `3.08 px`, chạy `2.31 px`, `a = -0.115`).
@@ -36,9 +35,9 @@
 
 ## 3. Bằng chứng
 
-- [ket-qua/qc6.csv](../../ket-qua/qc6.csv): Phiếu QC 6 đủ `15` dòng (`5 sequence × 3 camera`), nhất quán mã nguyên nhân gốc `LBL/MDL/SNS/PRC`, đơn vị nhỏ nhất và điều kiện mở lại có số đo cụ thể cho cả `sequence_01..05`.
-- [ket-qua/decision.md](../../ket-qua/decision.md): Bảng quyết định bàn giao tách rõ `Release / Rework` ở đơn vị nhỏ nhất, Bảng đối chiếu `9` lỗi (`seq01..05`) ↔ mã nguyên nhân gốc, và Kế hoạch xác nhận CVAT (`17/30` lượt cho cả 5 sequence, gồm `3` lượt của `P4` trên `seq04`).
-- [ket-qua/track_health_04.csv](../../ket-qua/track_health_04.csv), [ket-qua/flags_04.csv](../../ket-qua/flags_04.csv) và [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv): Số liệu gốc của `sequence_04` (`11` track, `3` cờ cho `T5` và `T90`, `9/11` track sạch) và kết quả chạy 1 lần `sequence_05` (`6` cờ cho `cam01 f12–19` và `T3↔T8 f14–15`, `0` cờ sai).
+- [ket-qua/qc6.csv](../../ket-qua/qc6.csv): Phiếu QC 6 đủ `15` dòng (`5 sequence × 3 camera`), nhất quán mã nguyên nhân gốc `LBL/MDL/SNS/PRC`, đơn vị nhỏ nhất, `flags_confirmed` đã đối khớp CVAT (`sequence_04`: `3, 0, 3`) và điều kiện mở lại có số đo cụ thể cho cả `sequence_01..05`.
+- [ket-qua/decision.md](../../ket-qua/decision.md): Bảng quyết định bàn giao tách rõ `Release / Rework` ở đơn vị nhỏ nhất, Bảng đối chiếu `9` lỗi (`seq01..05`) ↔ mã nguyên nhân gốc, và tổng hợp thực trạng xác nhận CVAT `21/30` lượt (`5/5` sequence).
+- [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv), [ket-qua/track_health_04.csv](../../ket-qua/track_health_04.csv), [ket-qua/flags_04.csv](../../ket-qua/flags_04.csv) và [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv): `3` lượt xác nhận CVAT Task `42` của `P4` trên `sequence_04` (`3/3` cờ `yes,yes`), số liệu gốc `11` track (`9/11` sạch) và kết quả hold-out `sequence_05` (`6/6` cờ `yes,yes`).
 - [ket-qua/check_report.md](../../ket-qua/check_report.md) và [ket-qua/thresholds.yaml](../../ket-qua/thresholds.yaml): Đối chiếu nhất quán ngưỡng và bảng tách calibration / đồng bộ trên `12` cặp `(seq, cam)`.
 
 ## 4. Exit ticket (3 câu)

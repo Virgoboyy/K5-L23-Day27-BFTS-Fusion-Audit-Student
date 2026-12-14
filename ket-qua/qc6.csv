@@ -2,7 +2,7 @@ seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_ca
 sequence_01,cam01,,khong,0,0,LBL,Rework,"Don vi nho nhat: chi Rework track_id=3 f10-19 (size_drift l=4.35->5.44 m +25%, size_cv=0.1111); giu Release 9/10 track con lai (cam01 sach 2.01-2.41 px). Mo lai khi size_cv <= 0.05 va xac nhan 1 luot CVAT"
 sequence_01,cam03,8,khong,0,0,SNS,Rework,"Don vi nho nhat: chi Rework cam03 tu f8-19 (calib_step 1.10 deg, CUSUM hit f8 max 182.36 px, f8-19 med 17.90-20.27 px vs f0-7 sach 1.15-3.05 px); bu yaw -0.90 deg dua du ve 2.24 px. Mo lai khi med <= 0.5 deg (~9 px) va xac nhan 2 luot CVAT (T4, T7)"
 sequence_01,cam05,,khong,0,0,LBL,Rework,"Don vi nho nhat: chi Rework track_id=3 f10-19 (size_drift +25%, size_cv=0.1111); giu Release 9/10 track con lai (cam05 sach 2.15-2.44 px). Mo lai khi size_cv <= 0.05 va xac nhan 1 luot CVAT"
-sequence_02,cam01,,khong,0,0,,Release,"Sach 0/0 co qua 11 luat; xe do 1.70 px, xe chay 2.31 px, OLS a=0.061; doi chung nhanh 1 luot CVAT truoc ban giao"
+sequence_02,cam01,,khong,0,0,,Release,"Sach 0/0 co qua 11 luat; xe do 1.70 px, xe chay 2.31 px, OLS a=0.061; P2 da mo 2 luot CVAT (f0 T7, f6 T1 cam01) xac nhan Release"
 sequence_02,cam03,,khong,0,0,,Release,"Sach 0/0 co qua 11 luat; xe do 1.60 px, xe chay 3.06 px, OLS a=0.111; doi chung nhanh 1 luot CVAT truoc ban giao"
 sequence_02,cam05,,khong,0,0,,Release,"Sach 0/0 co qua 11 luat; xe do 2.07 px, xe chay 2.50 px, OLS a=0.032; doi chung nhanh 1 luot CVAT truoc ban giao"
 sequence_03,cam01,,khong,5,0,LBL,Rework,"Don vi nho nhat: chi Rework track_id=2 f6-9 (yaw_flip 180.0 deg) va track_id=4,6 f11-12 (ID swap 84 m/s, accel 844-850 m/s^2); giu Release 7/10 track con lai (cam01 sach 1.71-2.19 px). Mo lai khi het yaw_flip va implied_speed <= 50 m/s"

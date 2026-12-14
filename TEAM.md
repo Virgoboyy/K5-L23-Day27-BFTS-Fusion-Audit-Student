@@ -16,7 +16,7 @@ Danh sách 5 thành viên nhóm BFTS (giữ nguyên thứ tự bí danh `P1`–`
 | 1 | Lã Thái Hòa | 2A202603069 | lathaihoa2003@gmail.com | P1 | `sequence_01` | Người chạy lệnh & Script (`labkit --health`, `fusion_checks_l2.py` gồm cả chạy 1 lần `sequence_05`, cập nhật `flags_01..04.csv`, viết 2 luật nhánh B nếu làm) |
 | 2 | Phan Lê Hoàng Phúc | 2A202603180 | phuchoang.path@gmail.com | P2 | `sequence_02` | Trưởng guideline (phân tích `track_health_01..04.csv`, chốt `ket-qua/thresholds.yaml` kèm `# lý do:`, viết `ket-qua/check_report.md` gồm precision và tách calib/đồng bộ) |
 | 3 | Nguyễn Thế Phách | 2A202603045 | thephach5@gmail.com | P3 | `sequence_03` | Trưởng nhật ký (người duy nhất ghi `ket-qua/audit_log.csv`, quản lý quỹ ≤ 30 lượt mở ảnh, ≤ 3/track, ≤ 10/seq) |
-| 4 | Trịnh Đức Mạnh | 2A202603167 | Chờ xác nhận | P4 | `sequence_04` | Trưởng QC (`ket-qua/qc6.csv`, `ket-qua/decision.md`, đối chiếu nguyên nhân gốc `LBL/MDL/SNS/PRC`, kiểm mỗi nhận định có số) |
+| 4 | Trịnh Đức Mạnh | 2A202603167 | trinhducmanh204@gmail.com | P4 | `sequence_04` | Trưởng QC (`ket-qua/qc6.csv`, `ket-qua/decision.md`, đối chiếu nguyên nhân gốc `LBL/MDL/SNS/PRC`, kiểm mỗi nhận định có số) |
 | 5 | Nguyễn Huy Vượng | 2A202603133 | Chờ xác nhận | P5 | `sequence_05` (hold-out T4) | Điều phối & Quản lý fork (giữ repo chung, kiểm `labkit --checkpoint`, gắn tag `lock-d27` phút 80, giữ mốc giờ, tổng hợp `report/team/group_report.md` và 5 slide `ket-qua/present.pdf`) |
 
 ### Quy tắc phối hợp trên CVAT
